@@ -22,7 +22,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 
 ### Installation via GitHub Release
 
-1. Go to the [Releases](https://github.com/qrssddoo/vaultly-wallet/releases) page.
+1. Go to the [Releases](https://github.com/qrssddo/vaultly-wallet/releases/tag/v0.1.0) page.
 2. Download the latest `.apk` asset.
 3. Open the APK on your Android device (ensure "Install from Unknown Sources" is enabled).
 4. Launch **Vaultly** and set up your testnet wallet!
