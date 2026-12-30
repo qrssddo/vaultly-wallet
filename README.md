@@ -9,14 +9,14 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo, Reac
 - **QR Send & Receive**: Built-in QR code generation (`react-native-qrcode-svg`) and camera scanning (`expo-camera`) for quick testnet address entry.
 - **Security-First Storage**: Sensitive credentials stored in `expo-secure-store`, paired with `expo-screen-capture` protection and `expo-clipboard` helpers.
 - **Transaction Flow & Modals**: Onboarding, account switching, network info, history, detail views, and send/receipt modals tailored for testnet workflows.
-- **Monospaced Typography**: Uses **Plus Jakarta Sans** and **JetBrains Mono** for clear UI hierarchy and readable hex addresses/hashes.
+- **Typography**: Uses **Plus Jakarta Sans** for clear UI hierarchy and readable hex addresses/hashes.
 
 ## 🛠️ Tech Stack
 
 - **Language & Framework**: JavaScript, Expo & React Native
 - **EVM & Crypto**: `viem`, `@scure/bip39`, `@scure/bip32`, `@noble/curves`, `@noble/hashes`, `@noble/ciphers`
 - **Storage & Security**: `expo-secure-store`, `expo-crypto`, `expo-screen-capture`, `expo-clipboard`, `@react-native-async-storage/async-storage`
-- **UI & Media**: `react-native-svg`, `react-native-qrcode-svg`, `react-native-safe-area-context`, `lucide-react-native`, `expo-status-bar`, `expo-font`, `@expo-google-fonts/plus-jakarta-sans`, `@expo-google-fonts/jetbrains-mono`, `expo-camera`, `expo-splash-screen`
+- **UI & Media**: `react-native-svg`, `react-native-qrcode-svg`, `react-native-safe-area-context`, `lucide-react-native`, `expo-status-bar`, `expo-font`, `@expo-google-fonts/plus-jakarta-sans`, `expo-camera`, `expo-splash-screen`
 
 ## 🚀 Getting Started
 
@@ -36,7 +36,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo, Reac
 
 2. Install dependencies:
    ```bash
-   npx expo install viem expo-secure-store expo-crypto expo-screen-capture expo-clipboard react-native-svg react-native-qrcode-svg react-native-safe-area-context lucide-react-native expo-status-bar expo-font @expo-google-fonts/plus-jakarta-sans @expo-google-fonts/jetbrains-mono expo-camera @react-native-async-storage/async-storage expo-splash-screen
+   npx expo install viem expo-secure-store expo-crypto expo-screen-capture expo-clipboard react-native-svg react-native-qrcode-svg react-native-safe-area-context lucide-react-native expo-status-bar expo-font @expo-google-fonts/plus-jakarta-sans expo-camera @react-native-async-storage/async-storage expo-splash-screen
    npm install @scure/bip39@2 @scure/bip32@2 @noble/curves@2 @noble/hashes@2 @noble/ciphers@2
    ```
 
