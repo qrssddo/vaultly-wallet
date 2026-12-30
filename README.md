@@ -71,7 +71,7 @@ npx expo start -c
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://www.google.com/search?q=LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/qrssddo/vaultly-wallet/edit/main/LICENSE) file for details.
 
 ---
 
