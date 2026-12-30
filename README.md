@@ -1,6 +1,6 @@
 # Vaultly - EVM Testnet Wallet
 
-Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and React Native**. It helps developers and testers manage accounts, switch test networks, scan/display QR codes, and inspect transactions with a clean interface and local key storage.
+Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo, React Native, and JavaScript**. It helps developers and testers manage accounts, switch test networks, scan/display QR codes, and inspect transactions with a clean interface and local key storage.
 
 ## ✨ Features
 
@@ -13,7 +13,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Expo & React Native
+- **Language & Framework**: JavaScript, Expo & React Native
 - **EVM & Crypto**: `viem`, `@scure/bip39`, `@scure/bip32`, `@noble/curves`, `@noble/hashes`, `@noble/ciphers`
 - **Storage & Security**: `expo-secure-store`, `expo-crypto`, `expo-screen-capture`, `expo-clipboard`, `@react-native-async-storage/async-storage`
 - **UI & Media**: `react-native-svg`, `react-native-qrcode-svg`, `react-native-safe-area-context`, `lucide-react-native`, `expo-status-bar`, `expo-font`, `@expo-google-fonts/plus-jakarta-sans`, `@expo-google-fonts/jetbrains-mono`, `expo-camera`, `expo-splash-screen`
@@ -22,7 +22,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 
 ### Installation via GitHub Release
 
-1. Go to the [Releases](https://github.com/qrssddo/vaultly-wallet/releases/tag/v0.1.0) page.
+1. Go to the [Releases](https://github.com/qrssddoo/vaultly-wallet/releases/tag/v0.1.0) page.
 2. Download the latest `.apk` asset.
 3. Open the APK on your Android device (ensure "Install from Unknown Sources" is enabled).
 4. Launch **Vaultly** and set up your testnet wallet!
@@ -31,7 +31,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/qrssddo/vaultly-wallet.git
+   git clone [https://github.com/qrssddoo/vaultly-wallet.git](https://github.com/qrssddoo/vaultly-wallet.git)
    ```
 
 2. Install dependencies:
@@ -68,4 +68,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-*Built with ❤️ using Expo and React Native.*
+*Built with ❤️ using JavaScript, Expo, and React Native.*
