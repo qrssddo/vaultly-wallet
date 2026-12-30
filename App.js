@@ -1,4 +1,4 @@
-import './src/polyfills'; // harus tetap di baris pertama
+import './src/polyfills';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { ScrollView, Modal, BackHandler, AppState, ActivityIndicator, View, Pressable } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -78,8 +78,8 @@ function AppShell() {
   const [custom, setCustomState] = useState({});
   const [contacts, setContactsState] = useState([]);
   const [recentCache, setRecentCache] = useState([]);
-  const [page, setPage] = useState(null); // tools | history | networks | settings | tokens | swap
-  const [swapOrigin, setSwapOrigin] = useState('home'); // home | tokens
+  const [page, setPage] = useState(null);
+  const [swapOrigin, setSwapOrigin] = useState('home');
   const [language, setLanguageState] = useState('en');
   const [names, setNames] = useState({});
   const [avatars, setAvatars] = useState({});
