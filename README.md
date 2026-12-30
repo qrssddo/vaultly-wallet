@@ -31,42 +31,40 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/qrssddoo/vaultly-wallet.git](https://github.com/qrssddoo/vaultly-wallet.git)
-   
+   git clone https://github.com/qrssddo/vaultly-wallet.git
+   ```
+
 2. Install dependencies:
-```bash
-npx expo install viem expo-secure-store expo-crypto expo-screen-capture expo-clipboard react-native-svg react-native-qrcode-svg react-native-safe-area-context lucide-react-native expo-status-bar expo-font @expo-google-fonts/plus-jakarta-sans @expo-google-fonts/jetbrains-mono expo-camera @react-native-async-storage/async-storage expo-splash-screen
-npm install @scure/bip39@2 @scure/bip32@2 @noble/curves@2 @noble/hashes@2 @noble/ciphers@2
+   ```bash
+   npx expo install viem expo-secure-store expo-crypto expo-screen-capture expo-clipboard react-native-svg react-native-qrcode-svg react-native-safe-area-context lucide-react-native expo-status-bar expo-font @expo-google-fonts/plus-jakarta-sans @expo-google-fonts/jetbrains-mono expo-camera @react-native-async-storage/async-storage expo-splash-screen
+   npm install @scure/bip39@2 @scure/bip32@2 @noble/curves@2 @noble/hashes@2 @noble/ciphers@2
+   ```
 
 3. Configure environment variables by copying `.env.example` to `.env` and setting your `EXPO_PUBLIC_` RPC endpoints (keep `.env` out of Git).
+
 4. Start the development server:
-```bash
-npx expo start -c
-
-```
-
-
+   ```bash
+   npx expo start -c
+   ```
 
 ## 📂 Project Structure
 
-* `assets/`: App icons, splash assets, and static resources.
-* `src/`:
-* `rpc/`: Network definitions, RPC clients, testnet presets, and history fetchers.
-* `screens/`: Onboarding, Home, Accounts, Receive, Scanner, History, Detail, Settings, Tools, and Modals.
-* `storage/`: Local persistence and cache helpers.
-* `tx/`: Transaction formatting, validation, signing/send logic, and wallet hooks.
-* `theme.js`, `ui.js`, `motion.js`, `i18n.js`, `polyfills.js`: Styling, localization, and runtime setup.
-
-
+- `assets/`: App icons, splash assets, and static resources.
+- `src/`:
+  - `rpc/`: Network definitions, RPC clients, testnet presets, and history fetchers.
+  - `screens/`: Onboarding, Home, Accounts, Receive, Scanner, History, Detail, Settings, Tools, and Modals.
+  - `storage/`: Local persistence and cache helpers.
+  - `tx/`: Transaction formatting, validation, signing/send logic, and wallet hooks.
+  - `theme.js`, `ui.js`, `motion.js`, `i18n.js`, `polyfills.js`: Styling, localization, and runtime setup.
 
 ## ⚠️ Notes
 
-* Built strictly for **testnet** workflows; do not use mainnet funds on unreviewed builds.
-* Never commit `.env`, keystores, APKs, or AABs to version control.
+- Built strictly for **testnet** workflows; do not use mainnet funds on unreviewed builds.
+- Never commit `.env`, keystores, APKs, or AABs to version control.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/qrssddo/vaultly-wallet/edit/main/LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
