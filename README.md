@@ -32,16 +32,11 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and R
 1. Clone the repository:
    ```bash
    git clone [https://github.com/qrssddoo/vaultly-wallet.git](https://github.com/qrssddoo/vaultly-wallet.git)
-
-```
-
+   
 2. Install dependencies:
 ```bash
 npx expo install viem expo-secure-store expo-crypto expo-screen-capture expo-clipboard react-native-svg react-native-qrcode-svg react-native-safe-area-context lucide-react-native expo-status-bar expo-font @expo-google-fonts/plus-jakarta-sans @expo-google-fonts/jetbrains-mono expo-camera @react-native-async-storage/async-storage expo-splash-screen
 npm install @scure/bip39@2 @scure/bip32@2 @noble/curves@2 @noble/hashes@2 @noble/ciphers@2
-
-```
-
 
 3. Configure environment variables by copying `.env.example` to `.env` and setting your `EXPO_PUBLIC_` RPC endpoints (keep `.env` out of Git).
 4. Start the development server:
