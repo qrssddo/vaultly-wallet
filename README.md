@@ -1,4 +1,3 @@
-```markdown
 # Vaultly - EVM Testnet Wallet
 
 Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo and React Native**. It helps developers and testers manage accounts, switch test networks, scan/display QR codes, and inspect transactions with a clean interface and local key storage.
