@@ -1,4 +1,3 @@
-// Salinan sensitif dikosongkan setelah 60 detik atau saat aplikasi aktif kembali
 import { AppState } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 let timer, sub;
