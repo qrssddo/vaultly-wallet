@@ -3,12 +3,12 @@ import { Platform } from 'react-native';
 export const C = {
   bg: '#0D1114',
   surface: '#141A1F',
-  soft: '#1A2229', // Elevated Card
+  soft: '#1A2229', 
   line: 'rgba(148,163,184,0.16)',
   dash: 'rgba(148,163,184,0.32)',
   text: '#F1F5F9',
   sub: '#94A3B8',
-  accent: '#2ED59B', // Mint Signal
+  accent: '#2ED59B', 
   onAccent: '#0D1114',
   peri: '#2ED59B',
   blush: '#241D12',
@@ -17,14 +17,12 @@ export const C = {
   fail: '#EF4444',
 };
 
-// Nama lama dipertahankan untuk komponen lain. Nilainya kini mint tanpa neon.
 export const GRADIENT = ['#34DCA2', '#2ED59B', '#29C58F'];
 export const GLASS = { bg: 'rgba(148,163,184,0.08)', line: 'rgba(148,163,184,0.16)' };
 export const R = { card: 18, tile: 12, button: 14, pill: 999 };
 
 const SYSTEM_SANS = Platform.select({ android: 'sans-serif', default: 'System' });
 
-// Satu keluarga font: Plus Jakarta Sans (Medium, SemiBold, Bold)
 export const F = {
   reg: 'PlusJakartaSans_500Medium',
   med: 'PlusJakartaSans_500Medium',
@@ -45,7 +43,6 @@ export const T = {
   btn: { fontFamily: F.semi, fontSize: 15, lineHeight: 20, color: C.text },
 };
 
-// Fallback bila font kustom gagal dimuat. Aman dipanggil berulang.
 let fallbackApplied = false;
 export const applySystemFonts = () => {
   if (fallbackApplied) return;
