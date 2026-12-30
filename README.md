@@ -31,7 +31,7 @@ Vaultly is a minimalist, self-custody EVM testnet wallet built with **Expo, Reac
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/qrssddoo/vaultly-wallet.git](https://github.com/qrssddoo/vaultly-wallet.git)
+   git clone https://github.com/qrssddoo/vaultly-wallet.git
    ```
 
 2. Install dependencies:
