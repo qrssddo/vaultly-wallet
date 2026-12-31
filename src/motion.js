@@ -27,7 +27,6 @@ export function PressScale({children, style, label, disabled, onPress}) {
     </Animated.View>
   );
 }
-// Fade singkat saat nilai (akun, jaringan, saldo) berganti
 export function CrossFade({trigger, children}) {
   const v = useRef(new Animated.Value(1)).current;
   useEffect(()=>{ v.setValue(0.25); timing(v,1,200).start(); },[trigger]);
@@ -43,7 +42,6 @@ export function Pulse({active, children}) {
   },[active]);
   return <Animated.View style={{opacity:v}}>{children}</Animated.View>;
 }
-// Masuk dengan geser ke atas. Modal memakai animationType none agar saat lock hilang seketika.
 export function SlideUp({children, style}) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(()=>{ timing(v,1,200).start(); },[]);
