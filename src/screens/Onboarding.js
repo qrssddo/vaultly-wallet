@@ -66,7 +66,7 @@ const Strength = ({ password }) => {
 
 export default function Onboarding({ locked, onOpen, onReset }) {
   usePreventScreenCapture();
-  const [step, setStep] = useState('start'); // start | backup | confirm | import | reset
+  const [step, setStep] = useState('start'); 
   const [words, setWords] = useState('');
   const [phrase, setPhrase] = useState('');
   const [password, setPassword] = useState('');
@@ -118,7 +118,7 @@ export default function Onboarding({ locked, onOpen, onReset }) {
     try {
       const account = await fn();
       if (account) return onOpen(account.accounts);
-      setBusy(false); // dibatalkan oleh lock
+      setBusy(false); 
       if (!locked && (await hasWallet())) onReset('locked');
     } catch (e) {
       e.message.startsWith('Wrong password') ? fail(e.message) : setError(e.message);
