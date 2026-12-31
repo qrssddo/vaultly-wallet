@@ -1,4 +1,3 @@
-// Vaultly mark: heksagon brankas dengan motif V. Geometri sama dengan assets/*.png
 import React from 'react';
 import Svg, { Defs, LinearGradient, Stop, Path } from 'react-native-svg';
 import { GRADIENT } from './theme';
