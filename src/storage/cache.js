@@ -1,4 +1,3 @@
-// Data publik saja. Jangan pernah menyimpan seed, private key, atau vault di sini.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 
@@ -13,12 +12,10 @@ export const readCache = async key => {
 };
 export const writeCache = (key,value) => AsyncStorage.setItem('vaultly:'+key,enc(value)).catch(()=>{});
 export const historyKey = (kind,chainId,address) => `${kind}:${chainId}:${address.toLowerCase()}`;
-// URL RPC bisa memuat API key, jadi disimpan di SecureStore
 export const loadRpc = async id => await SecureStore.getItemAsync('vaultly.rpc.'+id) || SecureStore.getItemAsync('sisihin.rpc.'+id);
 export const saveRpc = async (id,url) => {
   await SecureStore.deleteItemAsync('sisihin.rpc.'+id);
   return url ? SecureStore.setItemAsync('vaultly.rpc.'+id,url) : SecureStore.deleteItemAsync('vaultly.rpc.'+id);
 };
-// Jaringan tambahan: URL bisa memuat API key, jadi di SecureStore
 export const loadNetworks = async () => { try { return JSON.parse(await SecureStore.getItemAsync('vaultly.networks')||'[]'); } catch { return []; } };
 export const saveNetworks = list => SecureStore.setItemAsync('vaultly.networks',JSON.stringify(list));
