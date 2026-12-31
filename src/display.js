@@ -1,8 +1,6 @@
-// Format tampilan saja. Nilai wei dan format presisi penuh di tx/format.js tidak diubah.
 import { formatGwei } from 'viem';
 import { fromUnits } from './tx/format';
 
-// Dipotong (bukan dibulatkan) agar saldo tidak pernah tampil lebih besar dari aslinya
 const trim4 = text => {
   const [whole,frac=''] = text.split('.');
   const cut = frac.slice(0,4).replace(/0+$/,'');
