@@ -1,7 +1,5 @@
 import { isAddress, getAddress, zeroAddress } from 'viem';
 import { toUnits } from './format';
-
-// Menerima 0x... atau URI EIP-681 (ethereum:0x...@chainId). Transfer token/parameter lain ditolak.
 export function parseTarget(text, chainId) {
   let target = text.trim();
   if (target.startsWith('ethereum:')) {
