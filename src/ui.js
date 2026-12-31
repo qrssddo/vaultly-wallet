@@ -11,7 +11,6 @@ export const Mesh = () => (
   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]} />
 );
 
-// Dulu gradien. Kini isian datar agar pemakai lama tetap terbaca.
 export const Gradient = () => (
   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: C.soft }]} />
 );
