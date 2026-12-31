@@ -7,7 +7,7 @@ import { buildNetwork, NETWORKS, PRIMARY } from '../rpc/networks';
 import { createRpc } from '../rpc/client';
 import { fromUnits } from '../tx/format';
 
-const MAX = 5; // batas ukuran SecureStore
+const MAX = 5; 
 
 const Field = p => (
   <TextInput
