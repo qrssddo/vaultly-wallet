@@ -2,7 +2,6 @@ import { createPublicClient, http } from 'viem';
 
 export class RpcError extends Error {}
 
-// Pesan viem bisa memuat URL (dan API key), jadi tidak diteruskan ke UI
 const clean = e => {
   if (e instanceof RpcError) return e;
   const timeout = typeof e?.walk === 'function' ? e.walk(x => x?.name === 'TimeoutError') : null;
