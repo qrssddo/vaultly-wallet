@@ -19,7 +19,7 @@ export default function Tools({network, address, custom, setCustom, txs, onBack}
   const run = async fn => { setBusy(true); setMsg(''); try { await fn(); } catch (e) { setMsg(e.message); } setBusy(false); };
   const ping = async target => {
     const start = Date.now();
-    await createRpc(network,target).use(c=>c.getChainId()); // gagal bila chainId tidak cocok
+    await createRpc(network,target).use(c=>c.getChainId()); 
     return Date.now()-start;
   };
   const inspect = () => run(async()=>{
