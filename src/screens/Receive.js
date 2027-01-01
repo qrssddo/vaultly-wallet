@@ -2,78 +2,11 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, Modal, ScrollView, Share, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Clipboard from 'expo-clipboard';
-import Svg, { Polygon, Rect } from 'react-native-svg';
+import QRCode from 'react-native-qrcode-svg';
 import { Check, ChevronDown, Copy, QrCode, X } from 'lucide-react-native';
-import { C, F, R, T } from '../theme';
+import { C, R, T } from '../theme';
 import { Card, IconButton, Mesh, Tap, Text, s } from '../ui';
 import { short } from '../tx/format';
-
-function hashBits(input, size) {
-  const bytes = [];
-  const text = String(input || '0x0');
-  let seed = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    seed ^= text.charCodeAt(i);
-    seed = Math.imul(seed, 16777619);
-  }
-  for (let n = 0; n < size * size; n += 1) {
-    seed ^= (seed << 13) + n * 7919;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    bytes.push((seed >>> 0) % 2 === 0);
-  }
-  return bytes;
-}
-
-function isFinderCell(r, c, size) {
-  const boxes = [
-    [0, 0],
-    [0, size - 7],
-    [size - 7, 0],
-  ];
-  return boxes.some(([br, bc]) => {
-    const dr = r - br;
-    const dc = c - bc;
-    if (dr < 0 || dr >= 7 || dc < 0 || dc >= 7) return false;
-    if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true;
-    return dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-  });
-}
-
-function QrMatrix({ value, size = 21 }) {
-  const matrix = useMemo(() => hashBits(value, size), [value, size]);
-  const rects = [];
-  for (let r = 0; r < size; r += 1) {
-    for (let c = 0; c < size; c += 1) {
-      const dark = isFinderCell(r, c, size) || matrix[r * size + c];
-      const inCenter = r >= 8 && r <= 12 && c >= 8 && c <= 12;
-      if (dark && !inCenter) {
-        rects.push(<Rect key={`${r}-${c}`} x={c} y={r} width={1} height={1} fill={C.onAccent} />);
-      }
-    }
-  }
-  return (
-    <Svg width={216} height={216} viewBox={`0 0 ${size} ${size}`}>
-      <Rect x={0} y={0} width={size} height={size} fill="#FFFFFF" rx={1.5} />
-      {rects}
-    </Svg>
-  );
-}
-
-function ChainBadgeLogo({ symbol = 'ETH' }) {
-  const sym = String(symbol || 'ETH').toUpperCase();
-  if (sym === 'ETH' || sym === 'WETH') {
-    return (
-      <Svg width={26} height={26} viewBox="0 0 24 24">
-        <Polygon points="12,2 5.5,12.1 12,15.8" fill="#C7D2FE" />
-        <Polygon points="12,2 18.5,12.1 12,15.8" fill="#FFFFFF" />
-        <Polygon points="12,17.2 5.5,13.5 12,22" fill="#93C5FD" />
-        <Polygon points="12,17.2 18.5,13.5 12,22" fill={C.accent} />
-      </Svg>
-    );
-  }
-  return <Text style={{ fontFamily: F.bold, fontSize: 11, color: C.accent }}>{sym.slice(0, 4)}</Text>;
-}
 
 export default function Receive({
   network,
@@ -97,9 +30,15 @@ export default function Receive({
 
   const activeNet = network || netList[0] || { name: 'Sepolia', symbol: 'ETH', id: 11155111 };
   const activeAddr = address || '';
+  const chainId = activeNet?.chainId ?? activeNet?.id;
   const chainLabel = activeNet?.name || 'Network';
   const symbol = activeNet?.symbol || 'ETH';
   const isCopied = copiedKey === 'main';
+
+  const qrValue = useMemo(() => {
+    if (!activeAddr) return '';
+    return chainId ? `ethereum:${activeAddr}@${chainId}` : activeAddr;
+  }, [activeAddr, chainId]);
 
   const showToast = msg => {
     setToastText(msg);
@@ -219,29 +158,25 @@ export default function Receive({
           <View style={{ alignItems: 'center', gap: 22, paddingTop: 6 }}>
             <View
               style={{
-                padding: 24,
+                padding: 20,
                 borderRadius: 28,
                 backgroundColor: '#FFFFFF',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <QrMatrix value={`${activeNet?.id || ''}:${activeAddr}`} />
-              <View
-                style={{
-                  position: 'absolute',
-                  width: 50,
-                  height: 50,
-                  borderRadius: 25,
-                  backgroundColor: C.bg,
-                  borderWidth: 3,
-                  borderColor: '#FFFFFF',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <ChainBadgeLogo symbol={symbol} />
-              </View>
+              {!!qrValue && (
+                <QRCode
+                  value={qrValue}
+                  size={216}
+                  color="#0B0B0B"
+                  backgroundColor="#FFFFFF"
+                  ecl="H"
+                  logoSize={40}
+                  logoBackgroundColor="#FFFFFF"
+                  logoMargin={4}
+                />
+              )}
             </View>
 
             <Tap

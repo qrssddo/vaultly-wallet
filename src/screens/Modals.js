@@ -331,7 +331,7 @@ export function SendModal({
 }) {
   const nativeSymbol = network?.symbol || 'ETH';
   const networkName = network?.name || 'Network';
-  const networkId = network?.id;
+  const networkId = network?.chainId ?? network?.id;
 
   const [step, setStep] = useState(startScanning ? 'recipient' : 'token');
   const [searchToken, setSearchToken] = useState('');
@@ -365,9 +365,9 @@ export function SendModal({
   }, [nativeSymbol, networkName]);
 
   useEffect(() => {
-    if (!networkId || !address) return;
+    if (!network?.id || !address) return;
     let cancelled = false;
-    loadCustomTokens(networkId, address)
+    loadCustomTokens(network.id, address)
       .then(async list => {
         if (cancelled) return;
         setCustomTokens(list || []);
@@ -378,7 +378,7 @@ export function SendModal({
       })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [network, networkId, address]);
+  }, [network, address]);
 
   useEffect(() => {
     const propWei = toWeiBigInt(balanceWei ?? balance);
@@ -436,18 +436,20 @@ export function SendModal({
   }, [nativeSymbol, networkName, customTokens, tokenBalances, liveBalanceWei, searchToken]);
 
   const scanned = data => {
+  const raw = String(data ?? '').trim();
+  setError('');
+  try {
+    const parsed = parseTarget(raw, networkId);
     setScanning(false);
-    setError('');
-    try {
-      const parsed = parseTarget(data, networkId);
-      setTo(parsed);
-      setRecipientLabel('');
-      setStep('amount');
-    } catch (e) {
-      setTo('');
-      setError(e?.message || 'Invalid QR target.');
-    }
-  };
+    setTo(parsed);
+    setRecipientLabel('');
+    setStep('amount');
+  } catch (e) {
+    setScanning(false);
+    setTo('');
+    setError(e?.message || 'Invalid QR target.');
+  }
+};
 
   const handlePaste = async () => {
     setError('');
@@ -670,7 +672,7 @@ export function SendModal({
     </>
   );
 
-  const networkContacts = (Array.isArray(contacts) ? contacts : []).filter(c => c.chainId === networkId);
+  const networkContacts = (Array.isArray(contacts) ? contacts : []).filter(c => c.chainId === network?.id);
   const recentItems = useMemo(() => {
     const map = new Map();
     (Array.isArray(recentRecipients) ? recentRecipients : []).forEach(item => {
