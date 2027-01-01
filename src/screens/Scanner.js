@@ -7,7 +7,7 @@ import { Button } from '../ui';
 
 export default function Scanner({onScan, onCancel}) {
   const [permission,request] = useCameraPermissions();
-  const done = useRef(false); // kamera memicu berkali-kali
+  const done = useRef(false); 
   const [failed,setFailed] = useState(false);
   return (<View style={{gap:12}}>
     {!permission ? <Text style={T.body}>Checking camera permission...</Text> : !permission.granted ? <>
