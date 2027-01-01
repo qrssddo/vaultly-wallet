@@ -1,4 +1,3 @@
-// Riwayat read-only dari Blockscout: transaksi biasa + internal (faucet sering mengirim lewat kontrak)
 const BASE = {
   11155111: process.env.EXPO_PUBLIC_SEPOLIA_HISTORY_URL || 'https://eth-sepolia.blockscout.com/api/v2',
   84532: process.env.EXPO_PUBLIC_BASE_SEPOLIA_HISTORY_URL || 'https://base-sepolia.blockscout.com/api/v2',
@@ -12,7 +11,7 @@ async function get(url, tries = 3) {
     try {
       const res = await fetch(url,{signal:abort.signal});
       status = res.status;
-      if (status===404) return {items:[]}; // alamat belum pernah terindeks
+      if (status===404) return {items:[]}; 
       if (res.ok) return await res.json();
     } catch {} finally { clearTimeout(timer); }
     if (i>=tries) throw new Error(status===429 ? 'Explorer API rate limit reached.' : 'Could not reach the history API.');
@@ -47,7 +46,6 @@ export function mergeHistory(local, remote) {
   }
   const list = [...map.values()].sort((a,b)=>(b.time||0)-(a.time||0));
   const mined = list.filter(t=>t.nonce!=null && (t.status==='success'||t.status==='failed'));
-  // Pending dengan nonce yang sudah dipakai transaksi lain berarti telah diganti
   return list.map(t=>t.status==='pending' && t.nonce!=null && mined.some(m=>m.hash!==t.hash && m.nonce===t.nonce && m.from.toLowerCase()===t.from.toLowerCase())
     ? {...t,status:'replaced',stalled:false,note:null} : t);
 }
