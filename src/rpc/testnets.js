@@ -1,4 +1,4 @@
-// Hanya chainId di daftar ini yang boleh ditambahkan atau ditandatangani. Mainnet tidak ada di sini.
+// Only listed chain IDs can be added or signed. Mainnet isn't supported here.
 import { DEV_TOOLS } from '../config';
 
 export const TESTNETS = {
