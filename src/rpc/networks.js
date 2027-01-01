@@ -3,7 +3,6 @@ import { sepolia, baseSepolia } from 'viem/chains';
 import { DEV_TOOLS } from '../config';
 import { TESTNETS, isTestnet } from './testnets';
 
-// Harus ditulis statis agar Expo bisa menyisipkan nilainya. EXPO_PUBLIC_* ikut masuk APK: bukan rahasia.
 const pick = (env, chain) => {
   const url = env?.trim() || chain.rpcUrls.default.http[0];
   return url.startsWith('https://') ? url : null;
@@ -32,7 +31,6 @@ export function buildNetwork({chainId, name, rpcUrl, explorer}) {
   return { id, name:label, symbol:info.symbol, chain, rpcUrl:url, opStack:!!info.opStack };
 }
 
-// NETWORKS adalah registri bersama: hook lama membacanya langsung
 export function setCustomNetworks(saved) {
   const built = [];
   for (const item of saved) {
