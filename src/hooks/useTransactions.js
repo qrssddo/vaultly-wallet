@@ -8,7 +8,6 @@ const same = (a, b) => a.hash === b.hash && a.chainId === b.chainId;
 const serializeForCache = (value) =>
   JSON.stringify(value, (_, v) => (typeof v === 'bigint' ? v.toString() : v));
 
-// Polling terikat ke chainId + hash milik transaksi, bukan jaringan yang sedang dipilih
 export function useTransactions(address, resolve) {
   const [txs, setTxs] = useState([]);
   const alive = useRef(true);
