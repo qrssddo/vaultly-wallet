@@ -1,4 +1,3 @@
-// Saldo read-only jaringan yang tidak aktif, dipisah per chainId + alamat
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { createRpc } from '../rpc/client';
 
