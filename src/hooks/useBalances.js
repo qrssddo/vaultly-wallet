@@ -10,7 +10,7 @@ export function useBalances(networks, address) {
     setState({address,values:{}});
     if (!address) return;
     networks.forEach(async n=>{
-      let value = null; // null = gagal dibaca
+      let value = null; 
       try { value = await createRpc(n).use(c=>c.getBalance({address})); } catch {}
       if (id===latest.current) setState(s=>({address,values:{...s.values,[n.id]:value}}));
     });
