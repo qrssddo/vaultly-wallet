@@ -8,7 +8,7 @@ export function useHistory(chainId, address, balance) {
   const [state,setState] = useState({key:'',items:[]});
 
   const refresh = useCallback(async () => {
-    const id = ++latest.current; // guard ganti jaringan/akun
+    const id = ++latest.current;
     if (!key) return;
     const cache = await readCache(key);
     if (id!==latest.current) return;
