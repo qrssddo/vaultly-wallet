@@ -30,7 +30,6 @@ export function useHistory(chainId, address, balance) {
     }
     if (id===latest.current) setState({key,items,note,error,loading:false});
   },[key,balance]);
-
   useEffect(()=>{ refresh(); return ()=>{ latest.current++; }; },[refresh]);
   return {...(state.key===key?state:{items:[],loading:true}), refresh};
 }
